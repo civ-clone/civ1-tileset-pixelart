@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node src/build.js pack tileset.json && node src/build.js pack-hex tileset-hex.json && node src/build.js pack-iso tileset-iso.json",
     "check": "node tools/check-pack.js",
-    "previews": "node tools/sheet-units.js previews/units.png && node tools/sheet-misc.js previews/misc.png && node tools/preview-map.js previews/map.png 2 && node tools/sheet-masks.js previews/terrain-joins.png mountains hills forest jungle swamp desert plains tundra arctic grassland river && node tools/preview-hex.js previews/hex-map.png 2 && node tools/preview-iso.js previews/iso-map.png 2",
+    "previews": "node tools/sheet-units.js previews/units.png && node tools/sheet-misc.js previews/misc.png && node tools/sheet-buildings.js previews/buildings.png && node tools/preview-map.js previews/map.png 2 && node tools/sheet-masks.js previews/terrain-joins.png mountains hills forest jungle swamp desert plains tundra arctic grassland river && node tools/preview-hex.js previews/hex-map.png 2 && node tools/preview-iso.js previews/iso-map.png 2",
     "prettier:check": "prettier --config .prettierrc '**/*.js' --check",
     "prettier:format": "prettier --config .prettierrc '**/*.js' --write"
   },

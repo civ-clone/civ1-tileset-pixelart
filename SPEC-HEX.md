@@ -2,8 +2,8 @@
 
 The hexagonal pack (`tileset-hex.json`, built into `pack-hex/`) draws civ.one's hexagonal grid (`hex-odd-r`) in the
 same style as the square pack, from these descriptions and [SPEC.md](SPEC.md). Nothing was traced, sampled or
-converted from another game's art. The interface's sprites (yield icons, citizens, meters, cursors, textures) are the
-square pack's own, and so are the figures on the units and the specials: only what has the shape of a tile is drawn
+converted from another game's art. The interface's sprites (yield icons, citizens, meters, cursors, textures, buildings)
+are the square pack's own, and so are the figures on the units and the specials: only what has the shape of a tile is drawn
 again for a hexagon.
 
 ## Format

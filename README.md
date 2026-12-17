@@ -16,7 +16,7 @@ checks that).
 
 Only the sprite names come from civ.one's existing tileset format, so the pack fits the renderer as it is. Interface
 icons, citizens and cursors are drawn at the size the renderer shows them (`ui` in `tileset.json`), not enlarged from
-smaller originals.
+smaller originals; only the buildings' icons, 18 × 12, are shown at twice their size.
 
 ## What's in it
 
@@ -26,12 +26,18 @@ smaller originals.
 - Coast, rivers and river mouths, 23 specials, roads, railroads, irrigation, mines, pollution and fog.
 - The city, hut, fort and fortified overlay (also drawn over a walled city), citizens (angry ones too), interface
   icons and cursors.
+- An icon for each of the 35 city improvements and 28 Wonders, for lists in the city screen.
 
 ![Units](previews/units.png)
 
 ![Terrain joins](previews/terrain-joins.png)
 
 ![Interface and map sprites](previews/misc.png)
+
+![City improvements and Wonders, on a dark background and a pale one](previews/buildings.png)
+
+In that last sheet the city improvements come first, then the Wonders, each seven to a row in the order of the tables in
+[SPEC.md](SPEC.md#buildings).
 
 ## The hexagonal pack
 
@@ -75,6 +81,7 @@ The interface's sprites, and the figures on the units and specials, are the squa
 | `src/units.js`, `src/combat.js` | Units and combat frames |
 | `src/terrain.js` | Land, ocean, terrain joins, coast, rivers, specials, improvements and fog |
 | `src/misc.js` | Interface icons, citizens, cursors, textures, city, hut, fort |
+| `src/buildings.js` | City improvements' and Wonders' icons |
 | `src/hex.js`, `src/hex-map.js` | The hexagonal pack: geometry, terrain, joins, coast and rivers; then everything else |
 | `src/iso.js`, `src/iso-map.js` | The isometric pack, the same way |
 | `tools/` | Preview sheets |
