@@ -4,7 +4,7 @@ Every sprite in the pack is drawn from these descriptions by the code in `src/`.
 converted from another game's art: whoever wrote the drawing code worked from this spec and the pack's own renders
 only. The sprite names follow the tileset format civ.one already reads (the names in `tileset.json`), so the pack fits
 the renderer as it is. Interface sprites are drawn at the size the renderer shows them, which `ui` in `tileset.json`
-gives.
+gives, but for the [buildings](#buildings), which are shown at twice theirs.
 
 ## Format
 
@@ -247,3 +247,85 @@ short dark hair and trousers; women (`_f`) have long blond hair and a dress.
 | cursor/torch | 26 × 26 | Flaming torch in a metal cup, flame tip at the top left, handle running down-right |
 | general/texture_1 | 16 × 16 | Seamless warm parchment |
 | general/texture_2 | 16 × 16 | Seamless dark stone |
+
+## Buildings
+
+A picture for every city improvement and Wonder, `city-improvements/<name>` and `wonders/<name>`, shown beside its name
+in lists in the city screen and the Wonders reports. Each is 18 × 12, shown at twice that size, and the same in all three packs.
+
+- It stands on the bottom row and fills the middle 16 × 11 pixels, leaving 1px for an outline (`#28201c`) at the top and
+  sides.
+- The outline only shows on a pale background. On a dark one the picture's own colours make its shape, so they are light or
+  strong enough to show without it.
+- One palette serves them all: marble, stone, sandstone, gold, red, blue, green, wood, copper, steel, brick, purple and
+  fire, two or three tones each, lit from the top left.
+- Each shows the one thing its building is known by, and no two share both a shape and a main colour.
+
+| City improvement | Picture |
+| --- | --- |
+| palace | White palace with a golden dome, two gold-capped towers and a purple flag |
+| barracks | Timber hall with a red roof, a round shield over its door and a tall spear either side |
+| granary | Round store under a thatched cone, with a bound sheaf of grain beside it |
+| temple | Small columned temple with a red gable, gold at its peak and middle, on stone steps |
+| marketplace | Wooden stall of fruit and greens under a red-and-white striped awning |
+| library | Bookcase with two shelves of coloured spines |
+| courthouse | Golden scales of justice on a marble plinth |
+| citywalls | Two battlemented stone towers joined by a wall, with a wooden gate |
+| aqueduct | Two tiers of sandstone arches carrying blue water along the top |
+| bank | Blue-grey columned front with a big gold coin between the columns |
+| cathedral | Grey church with two blue-capped towers and a round stained-glass window over the door |
+| university | Blue mortarboard with a gold tassel, on a red book |
+| masstransit | White-and-red electric tram on its track, pantograph up |
+| colosseum | Sandstone arena of three tiers of arches, its wall broken down at the right |
+| factory | Brick works with a saw-toothed roof, lit windows and two smoking chimneys |
+| manufacturingplant | Orange robot arm lowering a part on to a red car on the line |
+| sdidefence | Satellite with two solar panels, firing a red beam down at the curve of the Earth |
+| recyclingcenter | Three green arrows chasing each other round a triangle |
+| powerplant | Low brick station with a red-and-white chimney and a big lightning bolt |
+| hydroplant | Grey dam with water pouring from three sluices and a lightning bolt above |
+| nuclearplant | Two cooling towers, a big one and a small one, giving off steam, with a yellow hazard sign between |
+| stockexchange | Dark board with a green line climbing over blue bars |
+| sewersystem | Brick wall with a round stone outfall, green sludge running out of it |
+| supermarket | Steel shopping trolley full of groceries |
+| superhighways | Wide grey road running to the horizon, a red car on it, under a green overhead sign |
+| researchlab | Conical flask of green liquid and a test tube of red |
+| sammissilebattery | Green launcher vehicle with three white, red-nosed missiles raised to the right |
+| coastalfortress | Round stone fort at the water's edge, its gun pointing out to sea, with a red flag |
+| solarplant | Tilted blue solar panels under a yellow sun |
+| harbour | Red fishing boat with a white sail, beside a wooden jetty |
+| offshoreplatform | Red platform on yellow legs in the sea, with a derrick and a gas flare |
+| airport | White airliner with a blue tail, over a runway |
+| policestation | Blue station with a red lamp on its roof and a big gold star |
+| portfacility | Orange gantry crane over stacked red, blue and green containers on a quay |
+| capitalization | Three stacks of gold coins, each taller than the last |
+
+| Wonder | Picture |
+| --- | --- |
+| pyramids | Two sandstone pyramids, lit on the left and in shadow on the right |
+| hanginggardens | Stepped terraces covered in greenery and flowers, a waterfall down the middle |
+| colossus | Bronze giant with a golden crown, astride a harbour mouth, holding up a torch |
+| lighthouse | White-and-red lighthouse on a rock, its beam widening out over the sea |
+| greatlibrary | Open scroll of writing under a sandstone gable, its rollers standing as the columns |
+| oracle | Golden tripod bowl giving off purple smoke, between two marble columns |
+| greatwall | Battlemented wall climbing a green hill between two watchtowers |
+| magellansexpedition | Three-masted ship under full white sail, a red cross on the middle one |
+| michelangeloschapel | Painted ceiling panel in a gold frame: two hands reaching for each other across the sky |
+| copernicusobservatory | Copper-green observatory dome on a brick drum, a golden telescope pointing at a star |
+| shakespearestheatre | Round half-timbered playhouse with a thatched roof and a red flag |
+| isaacnewtonscollege | Glass prism on a desk, splitting a white beam into a rainbow |
+| jsbachscathedral | Golden organ pipes over a keyboard |
+| darwinsvoyage | Giant tortoise with a finch on its shell |
+| hooverdam | Pale curved dam wedged between the orange walls of a canyon, with river at its foot |
+| womenssuffrage | Ballot paper going into a box striped purple, white and green |
+| manhattanproject | Orange mushroom cloud |
+| unitednations | Blue glass tower and low white hall, with a blue flag with a white emblem |
+| apolloprogram | White rocket lifting off in fire and smoke, beside its red gantry |
+| setiprogram | Big white radio dish tilted at the sky, on a green field |
+| cureforcancer | Medicine bottle with a green cross, and a syringe of green liquid |
+| suntzuswaracademy | Red hall under two tiers of green roof with upturned eaves |
+| kingrichardscrusade | White shield with a red cross, over two crossed swords |
+| marcopolosembassy | Laden camel with a red saddle cloth, walking on sand |
+| leonardosworkshop | Flying machine with ribbed bat's wings, its pilot hanging below |
+| adamsmithstradingcompany | Open hand with a gold coin above it |
+| statueofliberty | Copper-green crowned statue holding up a torch and a tablet, on a stone base |
+| eiffeltower | Iron lattice tower narrowing from splayed legs to a point |

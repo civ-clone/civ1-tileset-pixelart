@@ -9,6 +9,7 @@ const { terrainSprites, specials, imp, fog } = require('./terrain');
 const units = require('./units');
 const combat = require('./combat');
 const misc = require('./misc');
+const buildings = require('./buildings');
 const { flavours } = require('./flavour');
 
 const [out, manifestPath] = process.argv.slice(2);
@@ -26,6 +27,8 @@ else {
   for (const [k, f] of Object.entries(combat)) sprites[`units/${k}`] = f();
   for (const [k, f] of Object.entries(misc)) sprites[k] = f();
 }
+// The buildings' icons are the interface's, the same whatever the grid.
+for (const [k, f] of Object.entries(buildings)) sprites[k] = f();
 
 const wanted = [...manifest.assets.required, ...manifest.assets.optional];
 const missing = wanted.filter((n) => !sprites[n]),
