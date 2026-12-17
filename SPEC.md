@@ -251,7 +251,7 @@ short dark hair and trousers; women (`_f`) have long blond hair and a dress.
 ## Buildings
 
 A picture for every city improvement and Wonder, `city-improvements/<name>` and `wonders/<name>`, shown beside its name
-in lists in the city screen. Each is 18 × 12, shown at twice that size, and the same in all three packs.
+in lists in the city screen and the Wonders reports. Each is 18 × 12, shown at twice that size, and the same in all three packs.
 
 - It stands on the bottom row and fills the middle 16 × 11 pixels, leaving 1px for an outline (`#28201c`) at the top and
   sides.
