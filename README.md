@@ -1,9 +1,9 @@
 # civ1-tileset-pixelart
 
-An original, royalty-free pixel-art tileset for [civ.one](https://civ.one): every sprite its Civ1 rules need
-(units, terrain, cities, improvements and interface icons), and Civ2's units and specials, at 32px, with the feel of
-the early-90s classics and none of their art. It comes in three packs: one for the square grid, one for the hexagonal
-grid ([below](#the-hexagonal-pack)) and one for the isometric grid ([below](#the-isometric-pack)).
+An original, royalty-free pixel-art tileset for [civ.one](https://civ.one): every sprite its Civ1 rules need (units,
+terrain, cities, improvements and interface icons), Civ2's units and specials, and Civ3's resources, at 32px, with the
+feel of the early-90s classics and none of their art. It comes in three packs: one for the square grid, one for the
+hexagonal grid ([below](#the-hexagonal-pack)) and one for the isometric grid ([below](#the-isometric-pack)).
 
 ![A map drawn with the pack](previews/map.png)
 
@@ -23,7 +23,7 @@ smaller originals; only the buildings' icons, 18 × 12, are shown at twice their
 - 51 units on a badge in the player's colour (Civ1's 28 and the 23 more of Civ2's rules), and 8 combat frames.
 - 11 terrains, each with all 16 ways of joining its neighbours. Mountain ranges, hills, forests and jungle run on from
   tile to tile, and edges against other terrain are ragged rather than square.
-- Coast, rivers and river mouths, 23 specials, roads, railroads, irrigation, mines, pollution and fog.
+- Coast, rivers and river mouths, 32 specials, roads, railroads, irrigation, mines, pollution and fog.
 - The city, hut, fort and fortified overlay (also drawn over a walled city), citizens (angry ones too), interface
   icons and cursors.
 - An icon for each of the 35 city improvements and 28 Wonders, for lists in the city screen.
