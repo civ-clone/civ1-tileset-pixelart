@@ -15,9 +15,9 @@ const T = require('../src/hex-map');
 // Odd rows sit half a hex to the right.
 const MAP = [
   '.......................',
-  '....ggppddd......aaaa..',
-  '...ggpphmmmd..ttaaaaa..',
-  '..gggphmmmmhd..tttaa...',
+  '....ggppdww......aaaa..',
+  '...ggpphmmmw..ttaaaaa..',
+  '..gvgphmmmmhd..tttaa...',
   '..gfffphhmmmhd..tt.....',
   '..gffffgpgghmpddp......',
   '...fffjjggggmmpddo.....',
@@ -39,6 +39,8 @@ const K = {
   s: 'swamp',
   t: 'tundra',
   a: 'arctic',
+  v: 'volcano',
+  w: 'floodplain',
   r: 'river',
   o: 'desert',
 };

@@ -237,6 +237,30 @@ const flavours = {
       ])
         s.ball(x, y, 1.3, 1, R.stone);
     },
+  ], // Civilization III's.
+  floodplain: [
+    // a pool the flood left
+    (s) => {
+      s.ellipse(10, 16, 6, 2.6, '#6e5430');
+      s.ellipse(10, 16, 5, 1.9, '#3e74c4');
+      s.line(7, 15, 10, 15, '#8cb4ec');
+    },
+    // a stand of papyrus
+    (s) => {
+      for (const [x, y] of [
+        [6, 10],
+        [10, 8],
+        [14, 11],
+      ]) {
+        s.line(x, 18, x, y, LEAF.m);
+        for (const [dx, dy] of [
+          [-2, -1],
+          [0, -2],
+          [2, -1],
+        ])
+          s.line(x, y, x + dx, y + dy, LEAF.h);
+      }
+    },
   ],
 };
 

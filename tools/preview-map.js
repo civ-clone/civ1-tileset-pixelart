@@ -14,9 +14,9 @@ const units = require('../src/units');
 
 const MAP = [
   '..........................',
-  '....ggppddd.......aaaa....',
-  '..ggpphmmmdd..ttaaaaaaaa..',
-  '.gggphmmmmhdd..tttaaaa....',
+  '....ggppdww.......aaaa....',
+  '..ggpphmmmdw..ttaaaaaaaa..',
+  '.gvgphmmmmhdd..tttaaaa....',
   '.gfffphhmmmhdd...tt.......',
   '.gffffgpr.hmpddp..........',
   '..fffjjgr..mmpddo.........',
@@ -38,6 +38,8 @@ const K = {
   s: 'swamp',
   t: 'tundra',
   a: 'arctic',
+  v: 'volcano',
+  w: 'floodplain',
   r: 'river',
   o: 'desert',
 };

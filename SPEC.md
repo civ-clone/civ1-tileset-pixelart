@@ -88,9 +88,9 @@ outline rather than following the squares, and a lone tile's corners are well ro
 about the fringe's line (never in the edge's own pixel), through a 4 × 4 ordered dither, its first pixels a blend of its
 ground and the land's, so one runs into the other rather than stopping at a line.
 
-The flatter terrains (grassland, plains, desert, tundra, arctic and its Civilization II name glacier, and swamp) count
+The flatter terrains (grassland, plains, desert, flood plain, tundra, arctic and its Civilization II name glacier, and swamp) count
 the sea as joined (`families.terrain.matches`), so they run right up to the beach rather than stopping in a fringe of
-grass there. Forest, jungle, hills and mountains don't, as their features may cross into a joined neighbour, which the
+grass there; desert and flood plain also join each other. Forest, jungle, hills, mountains and volcano don't, as their features may cross into a joined neighbour, which the
 sea wouldn't draw; no feature of the others does, on any of the three grids.
 
 Features (peaks, mounds, trees) sit in the same places in every tile:
@@ -112,6 +112,8 @@ Features (peaks, mounds, trees) sit in the same places in every tile:
 | jungle | Bright dense green with leaf flecks | Palms and flowering broad-leaf bushes |
 | hills | Olive | Rounded, shaded grassy mounds |
 | mountains | Rocky grey-brown with scree | Peaks with a lit left face, shadowed right face and snow caps |
+| volcano | Dark ash with a few glowing embers | A cone with lava in its crater and down its lit face, never crossing into a neighbour |
+| floodplain | Yellow-green growth between bands of brown silt | Bright rushes |
 | river | (on land) | A blue channel with muddy banks to each joined edge (rivers also join the sea), as below |
 
 - **ocean**: deep blue with scattered short wave crests.
@@ -153,6 +155,7 @@ stable hash of the square's position (`counts` says how many each terrain has, b
 | jungle | A great purple flower; a vine-covered rock |
 | hills | A rocky outcrop; a cairn of stacked stones |
 | mountains | A snowfield on the slope; a scree slide |
+| floodplain | A pool the flood left; a stand of papyrus |
 
 ## Other rules' names
 

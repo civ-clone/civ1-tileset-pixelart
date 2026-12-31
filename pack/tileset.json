@@ -322,7 +322,39 @@
       "units/settlers",
       "units/submarine",
       "units/transport",
-      "units/trireme"
+      "units/trireme",
+      "terrain/floodplain",
+      "terrain/floodplain_e",
+      "terrain/floodplain_es",
+      "terrain/floodplain_esw",
+      "terrain/floodplain_ew",
+      "terrain/floodplain_n",
+      "terrain/floodplain_ne",
+      "terrain/floodplain_nes",
+      "terrain/floodplain_nesw",
+      "terrain/floodplain_new",
+      "terrain/floodplain_ns",
+      "terrain/floodplain_nsw",
+      "terrain/floodplain_nw",
+      "terrain/floodplain_s",
+      "terrain/floodplain_sw",
+      "terrain/floodplain_w",
+      "terrain/volcano",
+      "terrain/volcano_e",
+      "terrain/volcano_es",
+      "terrain/volcano_esw",
+      "terrain/volcano_ew",
+      "terrain/volcano_n",
+      "terrain/volcano_ne",
+      "terrain/volcano_nes",
+      "terrain/volcano_nesw",
+      "terrain/volcano_new",
+      "terrain/volcano_ns",
+      "terrain/volcano_nsw",
+      "terrain/volcano_nw",
+      "terrain/volcano_s",
+      "terrain/volcano_sw",
+      "terrain/volcano_w"
     ],
     "optional": [
       "city/people_tax_f",
@@ -475,7 +507,13 @@
       "wonders/leonardosworkshop",
       "wonders/adamsmithstradingcompany",
       "wonders/statueofliberty",
-      "wonders/eiffeltower"
+      "wonders/eiffeltower",
+      "terrain/floodplain_v1",
+      "terrain/floodplain_v2",
+      "terrain/volcano_v1",
+      "terrain/volcano_v2",
+      "terrain/floodplain_flavour_1",
+      "terrain/floodplain_flavour_2"
     ],
     "ui": [
       "city/",
@@ -520,6 +558,7 @@
         ],
         "Desert": [
           "Desert",
+          "FloodPlain",
           "@water"
         ],
         "Tundra": [
@@ -541,6 +580,11 @@
         "River": [
           "River",
           "@water"
+        ],
+        "FloodPlain": [
+          "FloodPlain",
+          "Desert",
+          "@water"
         ]
       },
       "features": [
@@ -559,7 +603,9 @@
           "Forest": 2,
           "Jungle": 2,
           "Hills": 2,
-          "Mountains": 2
+          "Mountains": 2,
+          "FloodPlain": 2,
+          "Volcano": 2
         }
       },
       "flavour": {
@@ -575,7 +621,8 @@
           "Forest": 2,
           "Jungle": 2,
           "Hills": 2,
-          "Mountains": 2
+          "Mountains": 2,
+          "FloodPlain": 2
         },
         "chance": 0.3
       }
@@ -682,7 +729,13 @@
   "cities": {
     "mode": "box",
     "sprite": "map/city",
-    "walls": { "sprite": "map/fortify", "at": { "x": 1, "y": 1 } },
+    "walls": {
+      "sprite": "map/fortify",
+      "at": {
+        "x": 1,
+        "y": 1
+      }
+    },
     "inset": 1,
     "occupied": "#000",
     "colouring": {

@@ -18,11 +18,11 @@ const MAP = [
   '..............',
   '.......aa.....',
   '......aatt....',
-  '.....ggppdd...',
-  '....gggphhdd..',
+  '.....ggppdw...',
+  '....gggphhdww.',
   '....ggfphmmd..',
   '...gffpphmmdd.',
-  '...gfffgghmd..',
+  '...vfffgghmd..',
   '...ssffggghdd.',
   '..sssjjgggpp..',
   '...ssjjjggpp..',
@@ -44,6 +44,8 @@ const K = {
   s: 'swamp',
   t: 'tundra',
   a: 'arctic',
+  v: 'volcano',
+  w: 'floodplain',
 };
 const rows = MAP.length,
   cols = MAP[0].length;
