@@ -21,8 +21,8 @@ smaller originals; only the buildings' icons, 18 × 12, are shown at twice their
 ## What's in it
 
 - 51 units on a badge in the player's colour (Civ1's 28 and the 23 more of Civ2's rules), and 8 combat frames.
-- 11 terrains, each with all 16 ways of joining its neighbours. Mountain ranges, hills, forests and jungle run on from
-  tile to tile, and edges against other terrain are ragged rather than square.
+- 13 terrains, two of them Civilization III's (volcano and flood plain), each with all 16 ways of joining its
+  neighbours. Mountain ranges, hills, forests and jungle run on from tile to tile, and edges against other terrain are ragged rather than square.
 - Coast, rivers and river mouths, 32 specials, roads, railroads, irrigation, mines, pollution and fog.
 - The city, hut, fort and fortified overlay (also drawn over a walled city), citizens (angry ones too), interface
   icons and cursors.

@@ -81,7 +81,8 @@ const coverage = (mask, seed) => {
 // Whether a feature wholly inside the tile is drawn: in the usual sprites, as the join variant's hash says; in a
 //  variant of the fully joined sprite (`variant` 1 and up), as that variant's own, keeping fewer, so a stretch of the
 //  terrain mixes them up. Features that reach into a neighbour aren't chosen here, so every variant meets its
-//  neighbours as the usual sprite does.
+//  neighbours as the usual sprite does. One given `ALWAYS` for its chance is in every sprite: what the terrain is.
+const ALWAYS = Infinity;
 const keepInside = (variant, mi, id, seed, p) =>
   variant ? hash(16 * variant + mi, id, seed + 1) < (p ?? 1) * 0.65 : !(hash(mi, id, seed + 1) >= p);
 // Up to `max` variants of the fully joined sprite that differ from it and from each other, drawn by `draw(mask, k)`.
@@ -212,6 +213,46 @@ const peak =
       );
     }
   };
+// A dark cone with its top blown off, lava in the crater and running down its lit face.
+const volcano = (h, w) => (d, x, base) => {
+  const k = (v) => Math.round(v),
+    rim = w * 0.3,
+    top = base - h;
+  d.poly(
+    [
+      [x - w, base],
+      [x - w * 0.6, base - h * 0.36],
+      [x - rim, top],
+      [x + rim, top],
+      [x + w * 0.58, base - h * 0.4],
+      [x + w, base],
+    ],
+    '#4a4048'
+  );
+  d.poly(
+    [
+      [x - w, base],
+      [x - w * 0.6, base - h * 0.36],
+      [x - rim, top],
+      [x, top],
+      [x + 1, base - h * 0.5],
+      [x - w * 0.12, base],
+    ],
+    '#74666a'
+  );
+  d.line(k(x - w * 0.55), k(base - h * 0.18), k(x - w * 0.32), k(base - h * 0.6), '#8c7c7e');
+  d.line(k(x + w * 0.4), k(base - h * 0.35), k(x + w * 0.6), k(base - 1), '#383038');
+  // The stream forks half-way down.
+  for (const [x0, y0, x1, y1, c] of [
+    [0, 1, -1, 0.6, '#f8a030'],
+    [-1, 0.6, -w * 0.4, 0.22, '#e85a20'],
+    [-1, 0.6, 1, 0.3, '#e85a20'],
+    [1, 0.3, 0, 0.12, '#b83018'],
+  ])
+    d.line(k(x + x0), k(base - h * y0), k(x + x1), k(base - h * y1), c);
+  d.ellipse(x, top, rim, 1.5, '#c83c18');
+  d.ellipse(x, top, rim * 0.6, 0.8, '#fcd050');
+};
 const hillR = ramp('#5a6a22', '#7a8c30', '#9cae44', '#c0cc68');
 const mound = (rx, h) => (d, cx, base) => {
   const m = new Spr(d.w, d.h);
@@ -289,6 +330,15 @@ const reeds = (d, x, base) => {
     d.line(x + dx, base, x + dx + lean, base - hgt, '#8a9a40');
     if (hgt > 6) d.rect(x + dx + lean, base - hgt - 1, 1, 3, '#7a4a20');
   }
+};
+// Rushes as `reeds`, greener and without cattails: what a flood leaves growing.
+const rushes = (d, x, base) => {
+  for (const [dx, hgt, lean, c] of [
+    [0, 6, 0, '#7cc048'],
+    [3, 7, 1, '#9ad860'],
+    [-3, 5, -1, '#6cae3c'],
+  ])
+    d.line(x + dx, base, x + dx + lean, base - hgt, c);
 };
 const rock = (r) => (d, x, base) => d.ball(x, base - r * 0.6, r, r * 0.7, R.stone);
 const cactus = (d, x, base) => {
@@ -433,6 +483,27 @@ const defs = {
       F(6, 14, peak(8, 5, false), 0.6),
       F(27, 13, peak(9, 5, false), 0.6),
     ],
+  },
+  // Civilization III's.
+  volcano: {
+    seed: 210,
+    ground: (x, y) => {
+      if (h1(x, y, 211) > 0.985) return '#d8501c';
+      return h1(x, y, 212) > 0.92 ? '#342e34' : pick(pfbm(x, y, 213), ['#4c444a', '#564c52', '#60565a', '#6c6064']);
+    },
+    features: [F(16, 27, volcano(20, 13), ALWAYS), F(6, 14, rock(2), 0.6), F(27, 13, rock(1.6), 0.6)],
+  },
+  floodplain: {
+    seed: 220,
+    outline: '#4c6a22',
+    ground: (x, y) => {
+      const v = y + 2 * Math.sin((2 * Math.PI * x) / S + 2),
+        band = ((Math.floor(v) % 8) + 8) % 8;
+      if (band < 2 && pnoise(x, y, 8, 221) > 0.35) return band === 0 ? '#7a5c30' : '#8e6e3a';
+      if (h1(x, y, 222) > 0.96) return '#d8d070';
+      return pick(pfbm(x, y, 223), ['#7c9434', '#8aa03c', '#9cae48', '#b4b658']);
+    },
+    features: [F(8, 13, rushes, 0.8), F(23, 11, rushes, 0.8), F(15, 24, rushes, 0.8), F(26, 27, rushes, 0.6)],
   },
 };
 

@@ -40,16 +40,20 @@ a tile is drawn again for a diamond.
   - The terrain fades in over about 2px about the fringe's line (never in the edge's own pixel), through the lattice's
     dither, its first pixels a blend of its ground and the land's, so one runs into the other rather than stopping at a
     line.
-  - The flatter terrains count the sea as joined and run up to the beach, as the square pack's do.
-- **Desert and plains:** their patterns are fitted to the lattice. The desert's dune ripples are 8px apart, so a row is
-  two of them. The plains' wheat strokes each keep to their own 4 × 4 cell.
-- **Features:** these are the square pack's drawings (peaks, mounds, trees, palms, reeds, rocks, cacti, ice). The
+  - The flatter terrains count the sea as joined and run up to the beach, and desert and flood plain join each
+    other, as the square pack's do.
+- **Desert, plains and flood plain:** their patterns are fitted to the lattice. The desert's dune ripples are 8px apart, so a row is
+  two of them. The plains' wheat strokes each keep to their own 4 × 4 cell. The flood plain's bands of silt are 8px
+  apart.
+- **Features:** these are the square pack's drawings (peaks, mounds, trees, palms, reeds, rushes, rocks, cacti, ice, the
+  volcano's cone). The
   diamond is wide and low, so each terrain's are spread across it. They sit in the same places on every diamond:
   - one placed at the middle of an edge runs on into that neighbour when it is joined, and both tiles draw it, which
     is what lets ranges and forests run on from tile to tile. It is left out when that neighbour isn't joined;
   - one wholly inside the diamond is left out of some join variants, so neighbouring tiles differ;
   - none reaches two neighbours.
 - **Mountains and hills:** a big peak or mound in the middle, and smaller ones at the middles of the edges.
+- **Volcano:** its cone stands alone in the middle, in every sprite.
 - **Rivers:** a blue channel with muddy banks from the middle of the diamond to the middle of each joined edge, where
   the neighbour's channel carries on. It runs in one smooth curve between two edges, meandering gently on a straight
   run, and comes in straight for the first fifth of the way from each edge, so it meets the neighbour's channel exactly.

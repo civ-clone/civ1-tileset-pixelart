@@ -355,7 +355,39 @@
       "units/tank",
       "units/transport",
       "units/trireme",
-      "units/warrior"
+      "units/warrior",
+      "terrain/floodplain",
+      "terrain/floodplain_ne",
+      "terrain/floodplain_ne-nw",
+      "terrain/floodplain_ne-se",
+      "terrain/floodplain_ne-se-nw",
+      "terrain/floodplain_ne-se-sw",
+      "terrain/floodplain_ne-se-sw-nw",
+      "terrain/floodplain_ne-sw",
+      "terrain/floodplain_ne-sw-nw",
+      "terrain/floodplain_nw",
+      "terrain/floodplain_se",
+      "terrain/floodplain_se-nw",
+      "terrain/floodplain_se-sw",
+      "terrain/floodplain_se-sw-nw",
+      "terrain/floodplain_sw",
+      "terrain/floodplain_sw-nw",
+      "terrain/volcano",
+      "terrain/volcano_ne",
+      "terrain/volcano_ne-nw",
+      "terrain/volcano_ne-se",
+      "terrain/volcano_ne-se-nw",
+      "terrain/volcano_ne-se-sw",
+      "terrain/volcano_ne-se-sw-nw",
+      "terrain/volcano_ne-sw",
+      "terrain/volcano_ne-sw-nw",
+      "terrain/volcano_nw",
+      "terrain/volcano_se",
+      "terrain/volcano_se-nw",
+      "terrain/volcano_se-sw",
+      "terrain/volcano_se-sw-nw",
+      "terrain/volcano_sw",
+      "terrain/volcano_sw-nw"
     ],
     "optional": [
       "city/people_tax_f",
@@ -506,7 +538,13 @@
       "wonders/leonardosworkshop",
       "wonders/adamsmithstradingcompany",
       "wonders/statueofliberty",
-      "wonders/eiffeltower"
+      "wonders/eiffeltower",
+      "terrain/floodplain_v1",
+      "terrain/floodplain_v2",
+      "terrain/volcano_v1",
+      "terrain/volcano_v2",
+      "terrain/floodplain_flavour_1",
+      "terrain/floodplain_flavour_2"
     ],
     "ui": [
       "city/",
@@ -551,6 +589,7 @@
         ],
         "Desert": [
           "Desert",
+          "FloodPlain",
           "@water"
         ],
         "Tundra": [
@@ -572,6 +611,11 @@
         "River": [
           "River",
           "@water"
+        ],
+        "FloodPlain": [
+          "FloodPlain",
+          "Desert",
+          "@water"
         ]
       },
       "features": [
@@ -590,7 +634,9 @@
           "Forest": 2,
           "Jungle": 2,
           "Hills": 1,
-          "Mountains": 1
+          "Mountains": 1,
+          "FloodPlain": 2,
+          "Volcano": 2
         }
       },
       "flavour": {
@@ -606,7 +652,8 @@
           "Forest": 2,
           "Jungle": 2,
           "Hills": 2,
-          "Mountains": 2
+          "Mountains": 2,
+          "FloodPlain": 2
         },
         "chance": 0.3
       }

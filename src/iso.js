@@ -157,6 +157,18 @@ const GROUND = {
   hills: (x, y) => pick(lfbm(x, y, 181), ['#6e7a34', '#76823a', '#7e8a40', '#869246']),
   mountains: (x, y) =>
     lhash(x, y, 191) > 0.93 ? '#6a6252' : pick(lfbm(x, y, 192), ['#78705e', '#827a66', '#8c846e', '#968e78']),
+  volcano: (x, y) => {
+    if (lhash(x, y, 211) > 0.985) return '#d8501c';
+    return lhash(x, y, 212) > 0.92 ? '#342e34' : pick(lfbm(x, y, 213), ['#4c444a', '#564c52', '#60565a', '#6c6064']);
+  },
+  // Bands of silt between the growth, a row's height being a whole number of them.
+  floodplain: (x, y) => {
+    const [s] = lattice(x + 0.5, y + 0.5),
+      band = ((Math.floor(y + 2 * Math.sin(2 * Math.PI * s + 2)) % 8) + 8) % 8;
+    if (band < 2 && lnoise(x, y, 8, 2, 221) > 0.35) return band === 0 ? '#7a5c30' : '#8e6e3a';
+    if (lhash(x, y, 222) > 0.96) return '#d8d070';
+    return pick(lfbm(x, y, 223), ['#7c9434', '#8aa03c', '#9cae48', '#b4b658']);
+  },
 };
 
 // The square pack's feature drawings, placed on the diamond. (x, base): a feature's foot. One at an edge's middle runs on
@@ -203,6 +215,8 @@ const FEATURES = {
     Fx(s1, 18, 11, 1),
     Fx(s2, 49, 23),
   ])(sq('mountains')),
+  volcano: (([cone, r2, r1]) => [Fx(cone, 32, 24), Fx(r2, 15, 17), Fx(r1, 49, 17)])(sq('volcano')),
+  floodplain: (([a, b, c, e]) => [Fx(a, 18, 17), Fx(b, 38, 13), Fx(c, 30, 25), Fx(e, 47, 19)])(sq('floodplain')),
 };
 const OUTLINES = Object.fromEntries(Object.entries(defs).map(([k, d]) => [k, d.outline ?? OUTLINE]));
 const SEEDS = Object.fromEntries(Object.entries(defs).map(([k, d]) => [k, d.seed]));
