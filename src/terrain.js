@@ -918,6 +918,168 @@ const specials = {
     ])
       s.ball(x, y, 1.6, 1.6, grape);
   }),
+  // Civilization III's resources (SPEC.md): what neither of the others has.
+  aluminium: special((s) => {
+    // ingots stacked two and one, their ends towards us
+    const r = ramp('#5a6878', '#8fa3b5', '#c3d2de', '#f4fafe');
+    for (const [x, y] of [
+      [14, 25],
+      [22, 25],
+      [18, 20],
+    ]) {
+      s.poly(
+        [
+          [x + 1, y],
+          [x + 7, y],
+          [x + 8, y + 5],
+          [x, y + 5],
+        ],
+        r.m
+      ).bevel(r);
+      s.line(x + 2, y + 1, x + 5, y + 1, r.h);
+    }
+  }),
+  cattle: special((s) => {
+    const r = ramp('#8a8078', '#d8d0c4', '#f0eae0', '#ffffff');
+    s.ball(20, 23, 6.5, 3.4, r);
+    // the head, held up, with short horns and a pink muzzle
+    s.ball(27.5, 20, 2.4, 2.4, r);
+    s.set(25, 17, '#e0d4b0').set(29, 17, '#e0d4b0');
+    s.rect(28, 21, 2, 1, '#d89a90').set(27, 19, OUTLINE);
+    // black patches
+    s.rect(16, 21, 3, 3, R.dark.m).rect(21, 22, 3, 2, R.dark.m).set(19, 22, R.dark.m).set(26, 18, R.dark.m);
+    for (const x of [15, 17, 22, 24]) s.line(x, 25, x, 29, r.d);
+    s.line(13, 22, 13, 26, r.d);
+    s.rect(20, 26, 2, 1, '#d89a90');
+  }),
+  dyes: special((s) => {
+    // three pots of colour
+    const pot = (x, y, c) => {
+      s.ball(x, y + 2, 3.4, 2.9, R.roof2);
+      s.ellipse(x, y - 1, 3, 1.4, R.roof2.d).ellipse(x, y - 1, 2.2, 1, c);
+    };
+    pot(22.5, 20, '#f0c020');
+    pot(18, 26, '#d02060');
+    pot(27, 26, '#2060e0');
+  }),
+  incense: special((s) => {
+    // a bronze burner on its foot, smoke curling from it
+    s.ball(22, 25, 5, 3, R.bronze);
+    s.ellipse(22, 23, 4.5, 1.2, R.bronze.d).rect(20, 22, 4, 1, R.fire.m);
+    s.rect(21, 28, 2, 1, R.bronze.d).rect(19, 29, 6, 1, R.bronze.m);
+    for (const [x, y] of [
+      [22, 20],
+      [23, 19],
+      [23, 18],
+      [22, 17],
+      [21, 16],
+      [21, 15],
+      [22, 14],
+      [23, 13],
+    ])
+      s.set(x, y, '#e8e4f0').set(x + 1, y, '#b8b4c4');
+  }),
+  rubber: special((s) => {
+    // a trunk under its leaves, scored by the tapper, its white sap run down into a cup
+    const bark = ramp('#4a3a2c', '#7a6450', '#a08a70', '#c0ac90'),
+      leaf = ramp('#1a4a14', '#2e7a24', '#4ca036', '#78c850');
+    s.poly(
+      [
+        [20, 13],
+        [25, 13],
+        [25, 26],
+        [28, 30],
+        [17, 30],
+        [20, 26],
+      ],
+      bark.m
+    ).bevel(bark);
+    s.ball(18.5, 13.5, 3.6, 2.4, leaf).ball(26.5, 13.5, 3.6, 2.4, leaf).ball(22.5, 11.5, 3.6, 2.4, leaf);
+    for (const y of [17, 20]) s.line(20, y, 24, y + 2, '#ffffff');
+    s.line(24, 19, 24, 25, '#ffffff');
+    s.rect(23, 25, 5, 3, R.metal.m).rect(23, 25, 5, 1, '#ffffff').rect(24, 28, 3, 1, R.metal.d);
+  }),
+  saltpeter: special((s) => {
+    // white crystals crusted on a dun rock
+    const rock = ramp('#5a4a34', '#8a7452', '#b09a72', '#ccb890'),
+      salt = ramp('#a8a890', '#dcdcc8', '#f4f4e6', '#ffffff');
+    s.ball(22, 27, 7, 3.4, rock);
+    for (const [x, y, h] of [
+      [17, 26, 4],
+      [21, 25, 8],
+      [25, 26, 6],
+      [28, 27, 3],
+    ])
+      s.poly(
+        [
+          [x - 1.5, y],
+          [x - 1, y - h + 1],
+          [x + 0.5, y - h - 1],
+          [x + 2, y - h + 1],
+          [x + 2, y],
+        ],
+        salt.m
+      ).bevel(salt);
+  }),
+  sugar: special((s) => {
+    // jointed green canes with long leaves
+    const cane = ramp('#4a6a1c', '#86a83a', '#b8d060', '#dcec98'),
+      leaf = ramp('#1a5a1c', '#35882c', '#5cb444', '#90d870');
+    for (const [x, top] of [
+      [18, 17],
+      [22, 14],
+      [26, 18],
+    ]) {
+      s.rect(x, top, 2, 31 - top, cane.m).rect(x, top, 1, 31 - top, cane.l);
+      for (let y = top + 3; y < 30; y += 4) s.rect(x, y, 2, 1, cane.d);
+      s.line(x, top, x - 4, top + 3, leaf.m)
+        .line(x + 1, top, x + 5, top + 3, leaf.l)
+        .line(x, top, x + 1, top - 3, leaf.l);
+    }
+  }),
+  tobacco: special((s) => {
+    // broad leaves in a low rosette, under a head of pink flowers
+    const leaf = ramp('#3a5a1a', '#648a2c', '#90b048', '#b8d070');
+    for (const [x, y, rx, ry] of [
+      [17, 26, 4.5, 2.2],
+      [28, 26, 4.5, 2.2],
+      [18.5, 22, 4, 1.9],
+      [26.5, 22, 4, 1.9],
+      [22.5, 28, 3, 2.4],
+    ])
+      s.ball(x, y, rx, ry, leaf);
+    s.line(14, 26, 20, 26, leaf.d)
+      .line(25, 26, 31, 26, leaf.d)
+      .line(16, 22, 21, 22, leaf.d)
+      .line(24, 22, 29, 22, leaf.d);
+    s.line(22, 17, 22, 28, leaf.d);
+    for (const [x, y] of [
+      [20, 16],
+      [22, 14],
+      [24, 16],
+    ])
+      s.rect(x, y, 2, 2, '#f0a0c0').set(x, y, '#ffd8e8');
+  }),
+  uranium: special((s) => {
+    // dark ore shot through with a glowing green
+    const glow = ramp('#2a7a10', '#58d020', '#a0ff50', '#e8ffc0');
+    for (const [x, y, r] of [
+      [18, 26, 3.8],
+      [26, 27, 3.2],
+      [22, 21, 3.4],
+    ])
+      s.ball(x, y, r, r * 0.85, R.dark);
+    for (const [x, y] of [
+      [17, 25],
+      [21, 20],
+      [25, 26],
+    ])
+      s.rect(x, y, 2, 2, glow.l)
+        .set(x, y, glow.h)
+        .set(x + 2, y + 2, glow.m)
+        .set(x - 1, y + 2, glow.m)
+        .set(x + 2, y - 1, glow.d);
+  }),
 };
 
 // ---------- improvements ----------
