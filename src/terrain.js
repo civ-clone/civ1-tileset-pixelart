@@ -81,7 +81,8 @@ const coverage = (mask, seed) => {
 // Whether a feature wholly inside the tile is drawn: in the usual sprites, as the join variant's hash says; in a
 //  variant of the fully joined sprite (`variant` 1 and up), as that variant's own, keeping fewer, so a stretch of the
 //  terrain mixes them up. Features that reach into a neighbour aren't chosen here, so every variant meets its
-//  neighbours as the usual sprite does.
+//  neighbours as the usual sprite does. One given `ALWAYS` for its chance is in every sprite: what the terrain is.
+const ALWAYS = Infinity;
 const keepInside = (variant, mi, id, seed, p) =>
   variant ? hash(16 * variant + mi, id, seed + 1) < (p ?? 1) * 0.65 : !(hash(mi, id, seed + 1) >= p);
 // Up to `max` variants of the fully joined sprite that differ from it and from each other, drawn by `draw(mask, k)`.
@@ -212,7 +213,7 @@ const peak =
       );
     }
   };
-// A dark cone with its top blown off, lava in the crater and running down its lit face, and a wisp of smoke.
+// A dark cone with its top blown off, lava in the crater and running down its lit face.
 const volcano = (h, w) => (d, x, base) => {
   const k = (v) => Math.round(v),
     rim = w * 0.3,
@@ -490,7 +491,7 @@ const defs = {
       if (h1(x, y, 211) > 0.985) return '#d8501c';
       return h1(x, y, 212) > 0.92 ? '#342e34' : pick(pfbm(x, y, 213), ['#4c444a', '#564c52', '#60565a', '#6c6064']);
     },
-    features: [F(16, 27, volcano(20, 13)), F(6, 14, rock(2), 0.6), F(27, 13, rock(1.6), 0.6)],
+    features: [F(16, 27, volcano(20, 13), ALWAYS), F(6, 14, rock(2), 0.6), F(27, 13, rock(1.6), 0.6)],
   },
   floodplain: {
     seed: 220,

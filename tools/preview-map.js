@@ -3,8 +3,7 @@
 // Whether terrain `t` joins a neighbour `n`, as the descriptor's `families.terrain.matches` says (by default, only
 //  the same terrain).
 const joinsTo = (desc) => (t, n) => {
-  const cap = (s) => s[0].toUpperCase() + s.slice(1),
-    list = desc.families.terrain.matches[cap(t)];
+  const [, list] = Object.entries(desc.families.terrain.matches).find(([name]) => name.toLowerCase() === t) ?? [];
   return list ? list.some((m) => (m === '@water' ? n === 'ocean' : m.toLowerCase() === n)) : n === t;
 };
 const joins = joinsTo(require('../tileset.json'));

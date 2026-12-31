@@ -88,16 +88,21 @@ outline rather than following the squares, and a lone tile's corners are well ro
 about the fringe's line (never in the edge's own pixel), through a 4 × 4 ordered dither, its first pixels a blend of its
 ground and the land's, so one runs into the other rather than stopping at a line.
 
-The flatter terrains (grassland, plains, desert, flood plain, tundra, arctic and its Civilization II name glacier, and swamp) count
-the sea as joined (`families.terrain.matches`), so they run right up to the beach rather than stopping in a fringe of
-grass there; desert and flood plain also join each other. Forest, jungle, hills, mountains and volcano don't, as their features may cross into a joined neighbour, which the
-sea wouldn't draw; no feature of the others does, on any of the three grids.
+The flatter terrains (grassland, plains, desert, flood plain, tundra, arctic and its Civilization II name glacier, and
+swamp) count the sea as joined (`families.terrain.matches`), so they run right up to the beach rather than stopping in a
+fringe of grass there. Forest, jungle, hills and mountains don't, as their features may cross into a joined neighbour,
+which the sea wouldn't draw; no feature of the others does, on any of the three grids. A volcano doesn't either, so its
+ash stops short of the beach.
+
+Desert and flood plain also join each other, as a river's flood reaches the sand with no grass between. Their grounds
+meet in a straight line along the tile's edge.
 
 Features (peaks, mounds, trees) sit in the same places in every tile:
 
 - a feature may cross into a joined neighbour if it keeps 8px clear of the corners, and is then drawn by both tiles.
   That is what lets mountain ranges, hills and forests run on from tile to tile;
-- a feature wholly inside one tile may be left out of some join variants, so neighbouring tiles differ.
+- a feature wholly inside one tile may be left out of some join variants, so neighbouring tiles differ. The volcano's
+  cone never is.
 
 | Terrain | Ground | Features |
 | --- | --- | --- |

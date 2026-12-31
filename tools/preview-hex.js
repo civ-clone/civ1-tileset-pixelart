@@ -3,8 +3,7 @@
 // Whether terrain `t` joins a neighbour `n`, as the descriptor's `families.terrain.matches` says (by default, only
 //  the same terrain).
 const joinsTo = (desc) => (t, n) => {
-  const cap = (s) => s[0].toUpperCase() + s.slice(1),
-    list = desc.families.terrain.matches[cap(t)];
+  const [, list] = Object.entries(desc.families.terrain.matches).find(([name]) => name.toLowerCase() === t) ?? [];
   return list ? list.some((m) => (m === '@water' ? n === 'ocean' : m.toLowerCase() === n)) : n === t;
 };
 const joins = joinsTo(require('../tileset-hex.json'));
@@ -112,7 +111,7 @@ for (const [name, c, r] of [
   ['terrain/seal', 19, 2],
   ['terrain/oil', 17, 3],
   ['improvements/pollution', 12, 8],
-  ['map/hut', 3, 3],
+  ['map/hut', 4, 2],
   ['map/fort', 14, 5],
 ])
   put(name, c, r);

@@ -237,7 +237,8 @@ const flavours = {
       ])
         s.ball(x, y, 1.3, 1, R.stone);
     },
-  ], // Civilization III's.
+  ],
+  // Civilization III's.
   floodplain: [
     // a pool the flood left
     (s) => {
