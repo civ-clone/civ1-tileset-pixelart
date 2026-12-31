@@ -190,15 +190,15 @@ Drawn over the terrain, in the lower right of the tile unless noted.
 | spice | A sack spilling orange-red spice, with a few dark pods (swamp) |
 | whales | A whale's grey back breaking the water, its tail fluke raised and a spout of spray (ocean) |
 | wine | A bunch of purple grapes under a vine leaf (hills) |
-| aluminium | Three pale ingots, stacked |
-| cattle | A white cow with black patches |
-| dyes | Three clay pots of colour: yellow, red and blue |
-| incense | A bronze burner with a curl of smoke |
-| rubber | A tree trunk scored for its white sap, which runs into a cup |
-| saltpeter | White crystals crusted on a dun rock |
-| sugar | Three jointed green canes |
-| tobacco | Broad leaves under a head of pink flowers |
-| uranium | Dark ore shot through with glowing green |
+| aluminium | Three pale ingots, stacked (tundra, hills) |
+| cattle | A white cow with black patches (plains, grassland) |
+| dyes | Three clay pots of colour: yellow, red and blue (forest, jungle) |
+| incense | A bronze burner with a curl of smoke (desert, hills) |
+| rubber | A black tyre with a notched tread (forest, jungle, swamp) |
+| saltpeter | A heap of white powder with a wooden scoop stuck in it (desert, hills, mountains) |
+| sugar | Three jointed green canes with long leaves (plains, hills) |
+| tobacco | Broad leaves under a head of pink flowers (grassland, hills) |
+| uranium | Dark ore shot through with glowing green (mountains, forest) |
 
 ## Improvements and map
 

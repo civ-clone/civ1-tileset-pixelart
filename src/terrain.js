@@ -923,9 +923,9 @@ const specials = {
     // ingots stacked two and one, their ends towards us
     const r = ramp('#5a6878', '#8fa3b5', '#c3d2de', '#f4fafe');
     for (const [x, y] of [
-      [14, 25],
-      [22, 25],
-      [18, 20],
+      [12, 24],
+      [20, 24],
+      [16, 19],
     ]) {
       s.poly(
         [
@@ -958,9 +958,9 @@ const specials = {
       s.ball(x, y + 2, 3.4, 2.9, R.roof2);
       s.ellipse(x, y - 1, 3, 1.4, R.roof2.d).ellipse(x, y - 1, 2.2, 1, c);
     };
-    pot(22.5, 20, '#f0c020');
-    pot(18, 26, '#d02060');
-    pot(27, 26, '#2060e0');
+    pot(20.5, 19, '#f0c020');
+    pot(16, 25, '#e02818');
+    pot(25, 25, '#2060e0');
   }),
   incense: special((s) => {
     // a bronze burner on its foot, smoke curling from it
@@ -980,46 +980,47 @@ const specials = {
       s.set(x, y, '#e8e4f0').set(x + 1, y, '#b8b4c4');
   }),
   rubber: special((s) => {
-    // a trunk under its leaves, scored by the tapper, its white sap run down into a cup
-    const bark = ramp('#4a3a2c', '#7a6450', '#a08a70', '#c0ac90'),
-      leaf = ramp('#1a4a14', '#2e7a24', '#4ca036', '#78c850');
-    s.poly(
-      [
-        [20, 13],
-        [25, 13],
-        [25, 26],
-        [28, 30],
-        [17, 30],
-        [20, 26],
-      ],
-      bark.m
-    ).bevel(bark);
-    s.ball(18.5, 13.5, 3.6, 2.4, leaf).ball(26.5, 13.5, 3.6, 2.4, leaf).ball(22.5, 11.5, 3.6, 2.4, leaf);
-    for (const y of [17, 20]) s.line(20, y, 24, y + 2, '#ffffff');
-    s.line(24, 19, 24, 25, '#ffffff');
-    s.rect(23, 25, 5, 3, R.metal.m).rect(23, 25, 5, 1, '#ffffff').rect(24, 28, 3, 1, R.metal.d);
+    // a tyre: black tread notched all round, a grey wall, and the ground showing through it
+    for (let y = 14; y < 30; y++)
+      for (let x = 13; x < 29; x++) {
+        const dx = x + 0.5 - 21,
+          dy = y + 0.5 - 22,
+          d = Math.hypot(dx, dy),
+          notch = Math.floor(((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI)) * 20) % 2;
+        if (d > 7.6 || d < 2.8) continue;
+        s.set(
+          x,
+          y,
+          d > 6.4
+            ? notch
+              ? R.dark.l
+              : R.dark.d
+            : d > 5.2
+            ? R.dark.m
+            : d > 4
+            ? dx + dy < 0
+              ? '#8a8c98'
+              : R.dark.l
+            : R.dark.d
+        );
+      }
   }),
   saltpeter: special((s) => {
-    // white crystals crusted on a dun rock
-    const rock = ramp('#5a4a34', '#8a7452', '#b09a72', '#ccb890'),
-      salt = ramp('#a8a890', '#dcdcc8', '#f4f4e6', '#ffffff');
-    s.ball(22, 27, 7, 3.4, rock);
-    for (const [x, y, h] of [
-      [17, 26, 4],
-      [21, 25, 8],
-      [25, 26, 6],
-      [28, 27, 3],
+    // a heap of white powder, shaded down its right, with a wooden scoop stuck in it
+    for (let y = 20; y < 30; y++) {
+      const half = 1 + Math.round((y - 20) * 0.75);
+      for (let x = 20 - half; x <= 20 + half; x++)
+        s.set(x, y, x > 20 + half * 0.45 ? '#b4bcc8' : x > 20 + half * 0.05 ? '#dce2ea' : '#ffffff');
+    }
+    for (const [x, y] of [
+      [18, 25],
+      [16, 28],
+      [21, 27],
+      [23, 25],
+      [19, 22],
     ])
-      s.poly(
-        [
-          [x - 1.5, y],
-          [x - 1, y - h + 1],
-          [x + 0.5, y - h - 1],
-          [x + 2, y - h + 1],
-          [x + 2, y],
-        ],
-        salt.m
-      ).bevel(salt);
+      s.set(x, y, '#a0a8b4');
+    s.line(23, 23, 27, 15, R.wood.m, 2).line(23, 23, 27, 15, R.wood.l);
   }),
   sugar: special((s) => {
     // jointed green canes with long leaves

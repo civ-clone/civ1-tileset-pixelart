@@ -1,9 +1,9 @@
 # civ1-tileset-pixelart
 
-An original, royalty-free pixel-art tileset for [civ.one](https://civ.one): every sprite its Civ1 rules need
-(units, terrain, cities, improvements and interface icons), Civ2's units and specials, and Civ3's resources, at 32px, with the feel of
-the early-90s classics and none of their art. It comes in three packs: one for the square grid, one for the hexagonal
-grid ([below](#the-hexagonal-pack)) and one for the isometric grid ([below](#the-isometric-pack)).
+An original, royalty-free pixel-art tileset for [civ.one](https://civ.one): every sprite its Civ1 rules need (units,
+terrain, cities, improvements and interface icons), Civ2's units and specials, and Civ3's resources, at 32px, with the
+feel of the early-90s classics and none of their art. It comes in three packs: one for the square grid, one for the
+hexagonal grid ([below](#the-hexagonal-pack)) and one for the isometric grid ([below](#the-isometric-pack)).
 
 ![A map drawn with the pack](previews/map.png)
 
